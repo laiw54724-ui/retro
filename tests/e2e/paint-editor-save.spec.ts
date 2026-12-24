@@ -130,7 +130,7 @@ test("dirty Paint guards nested Back/Stay, Escape and native reload; late upload
   expect(state.writes).not.toContain("site-2");
 });
 
-for (const width of [320, 390]) test(`phone-visible draw/export/save at ${width}px`, async ({ page }, info) => {
+for (const width of [320, 390, 430]) test(`phone-visible draw/export/save at ${width}px`, async ({ page }, info) => {
   const state = await fixture(page, width); await draw(page);
   const download = page.waitForEvent("download");
   await state.dialog.getByRole("button", { name: "匯出 PNG", exact: true }).click();
